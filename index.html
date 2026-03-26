@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>BubbleBibble - เลือกสินค้า</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header>
+  <h1>BubbleBibble 
+    <i class="fa-solid fa-bottle-water" style="color: #FFD43B;"></i>
+  </h1>
+  <p>เลือกสินค้าที่คุณต้องการ</p>
+</header>
+
+
+  <main>
+    <section id="productList" class="grid"></section>
+  </main>
+
+  <footer>
+    <small>© 2025 BubbleBibble</small>
+  </footer>
+
+  <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <span id="popupMsg"></span>
+        <button onclick="closePopup()">ปิด</button>
+      </div>
+  </div>
+  <div id="postPurchasePopup" class="popup hidden">
+    <div class="popup-content">
+        <span id="postPurchasePopupMsg"></span>
+    </div>
+</div>
+  <script src="product.js"></script>
+  <script src="script.js"></script>
+  <script>
+      function createBubble() {
+        const bubble = document.createElement("div");
+        bubble.classList.add("bubble");
+        const size = Math.random() * 40 + 10;
+        bubble.style.width = size + "px";
+        bubble.style.height = size + "px";
+        bubble.style.left = Math.random() * 100 + "vw";
+        bubble.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        document.body.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 10000);
+      }
+      setInterval(createBubble, 500);
+    </script>
+</body>
+</html>
